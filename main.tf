@@ -18,7 +18,8 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "${var.project_name}-vpc"
+    Name        = "${var.project_name}-vpc"
+    Environment = "Lab5"
   }
 }
 
@@ -32,7 +33,6 @@ resource "aws_subnet" "main" {
     Name = "${var.project_name}-subnet"
   }
 }
-
 resource "aws_security_group" "main" {
   name        = "${var.project_name}-sg"
   description = "Security group for Terraform lab"
